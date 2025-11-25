@@ -1,0 +1,69 @@
+{
+  "backlog": [
+    {
+      "id": "TASK-001",
+      "title": "Create GitHub API client",
+      "description": "Create a GitHub API client module that fetches repository statistics. The client should be able to retrieve stars, forks, watchers, and open issues count for any public repository. It should use the requests library and implement proper rate limiting handling with exponential backoff.",
+      "acceptance_criteria": [
+        "Create src/github_analytics/api_client.py with GitHubClient class",
+        "Implement get_repo_stats(owner, repo) method returning dict with stars, forks, watchers, issues",
+        "Handle GitHub API rate limiting with exponential backoff (max 3 retries)",
+        "Raise appropriate exceptions for 404 (not found) and rate limit errors",
+        "95%+ test coverage for api_client module"
+      ],
+      "estimated_hours": 1.0,
+      "status": "READY",
+      "priority": "HIGH"
+    },
+    {
+      "id": "TASK-002",
+      "title": "Add CLI interface",
+      "description": "Create a command-line interface using argparse that allows users to fetch stats for repos and compare multiple repos. Output should be formatted nicely for terminal display.",
+      "acceptance_criteria": [
+        "Create src/github_analytics/cli.py with main() entry point",
+        "Implement 'stats <owner/repo>' command showing repo statistics",
+        "Implement 'compare <repo1> <repo2>' command showing side-by-side comparison",
+        "Pretty terminal output using formatted tables or aligned columns",
+        "95%+ test coverage for cli module"
+      ],
+      "estimated_hours": 1.0,
+      "status": "READY",
+      "priority": "HIGH",
+      "dependencies": ["TASK-001"]
+    },
+    {
+      "id": "TASK-003",
+      "title": "Add caching layer",
+      "description": "Implement a caching layer that stores API responses to reduce GitHub API calls. Cache should expire after 1 hour and use SQLite for persistence.",
+      "acceptance_criteria": [
+        "Create src/github_analytics/cache.py with CacheManager class",
+        "Use SQLite database for persistent cache storage",
+        "Cache entries expire after 1 hour (configurable TTL)",
+        "Implement get_cached(key) and set_cached(key, value) methods",
+        "Integrate cache with GitHubClient transparently",
+        "95%+ test coverage for cache module"
+      ],
+      "estimated_hours": 1.5,
+      "status": "READY",
+      "priority": "MEDIUM",
+      "dependencies": ["TASK-001"]
+    },
+    {
+      "id": "TASK-004",
+      "title": "Add export functionality",
+      "description": "Add ability to export repository statistics to various formats including JSON, CSV, and Markdown. Support date ranges for historical data.",
+      "acceptance_criteria": [
+        "Create src/github_analytics/export.py with Exporter class",
+        "Implement export_json(stats, filepath) method",
+        "Implement export_csv(stats, filepath) method",
+        "Implement export_markdown(stats, filepath) method",
+        "Add --output and --format flags to CLI",
+        "95%+ test coverage for export module"
+      ],
+      "estimated_hours": 1.0,
+      "status": "READY",
+      "priority": "MEDIUM",
+      "dependencies": ["TASK-001", "TASK-002"]
+    }
+  ]
+}
